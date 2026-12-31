@@ -151,14 +151,24 @@ async function parseErrorDetail(resp: Response): Promise<string> {
   return `Request failed (${resp.status})`;
 }
 
+const ML_API_BASE = (
+  (import.meta.env.VITE_ML_API_URL as string | undefined) ?? ''
+)
+  .trim()
+  .replace(/\/+$/, '');
+
+function mlUrl(path: string): string {
+  return `${ML_API_BASE}${path}`;
+}
+
 export async function checkMlHealth(): Promise<MlHealthResponse> {
-  const resp = await fetch('/api/ml/health', { cache: 'no-store' });
+  const resp = await fetch(mlUrl('/api/ml/health'), { cache: 'no-store' });
   if (!resp.ok) throw new Error(await parseErrorDetail(resp));
   return (await resp.json()) as MlHealthResponse;
 }
 
 export async function trainSupervisedModels(req: MlTrainRequest): Promise<MlTrainResponse> {
-  const resp = await fetch('/api/ml/train', {
+  const resp = await fetch(mlUrl('/api/ml/train'), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(req),
@@ -168,19 +178,19 @@ export async function trainSupervisedModels(req: MlTrainRequest): Promise<MlTrai
 }
 
 export async function listSavedMlModels(): Promise<SavedMlModelMeta[]> {
-  const resp = await fetch('/api/ml/models', { cache: 'no-store' });
+  const resp = await fetch(mlUrl('/api/ml/models'), { cache: 'no-store' });
   if (!resp.ok) throw new Error(await parseErrorDetail(resp));
   const data = (await resp.json()) as { models: SavedMlModelMeta[] };
   return data.models ?? [];
 }
 
 export async function deleteSavedMlModel(modelId: string): Promise<void> {
-  const resp = await fetch(`/api/ml/models/${encodeURIComponent(modelId)}`, {
+  const resp = await fetch(mlUrl(`/api/ml/models/${encodeURIComponent(modelId)}`), {
     method: 'DELETE',
   });
   if (!resp.ok) throw new Error(await parseErrorDetail(resp));
 }
 
 export function getModelDownloadUrl(modelId: string): string {
-  return `/api/ml/models/${encodeURIComponent(modelId)}/download`;
+  return mlUrl(`/api/ml/models/${encodeURIComponent(modelId)}/download`);
 }

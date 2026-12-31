@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 import platform
 from typing import Any, Dict, List, Optional
 
@@ -15,6 +16,12 @@ from model_registry import delete_model, get_model_file_path, list_models
 
 app = FastAPI(title="Salman's Data Lab Local ML Sidecar", version="0.1.0")
 
+_extra_origins = [
+    o.strip().rstrip("/")
+    for o in os.getenv("CORS_ORIGINS", "").split(",")
+    if o.strip()
+]
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
@@ -22,8 +29,10 @@ app.add_middleware(
         "http://localhost:5173",
         "http://127.0.0.1:4173",
         "http://localhost:4173",
+        *_extra_origins,
     ],
-    allow_credentials=True,
+    allow_origin_regex=r"^https://([a-z0-9-]+\.)?pages\.dev$",
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
