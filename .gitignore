@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.vite/
+*.log
+__pycache__/
+*.pyc
+ml-backend/__pycache__/
+ml-backend/saved_models/
+*.tsbuildinfo

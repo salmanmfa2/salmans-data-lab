@@ -1,0 +1,48 @@
+{
+  "name": "salmans-data-lab",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:ml": "python -m uvicorn main:app --host 127.0.0.1 --port 8000 --app-dir ml-backend",
+    "dev:full": "node scripts/dev-full.mjs",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@tanstack/react-table": "^8.20.6",
+    "@tanstack/react-virtual": "^3.11.2",
+    "@types/topojson-client": "^3.1.5",
+    "@xyflow/react": "^12.3.6",
+    "clsx": "^2.1.1",
+    "dexie": "^4.0.10",
+    "echarts": "^5.6.0",
+    "jsep": "^1.4.0",
+    "lucide-react": "^0.468.0",
+    "papaparse": "^5.4.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-grid-layout": "^1.5.0",
+    "tailwind-merge": "^2.6.0",
+    "topojson-client": "^3.1.0",
+    "visionscarto-world-atlas": "^1.0.1",
+    "xlsx": "^0.18.5",
+    "zustand": "^5.0.2"
+  },
+  "devDependencies": {
+    "@types/papaparse": "^5.3.15",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@types/react-grid-layout": "^1.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.6",
+    "vitest": "^2.1.8"
+  }
+}

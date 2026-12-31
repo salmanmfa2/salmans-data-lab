@@ -1,0 +1,166 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  .dark {
+    color-scheme: dark;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.55);
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.4);
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.55);
+}
+
+/* React Grid Layout styling */
+.react-grid-layout {
+  position: relative;
+  transition: height 200ms ease;
+}
+.react-grid-item {
+  transition: all 180ms ease;
+  transition-property: left, top, width, height;
+}
+.react-grid-item.cssTransforms {
+  transition-property: transform, width, height;
+}
+.react-grid-item.resizing {
+  z-index: 20;
+  will-change: width, height;
+  transition: none;
+}
+.react-grid-item.react-draggable-dragging {
+  transition: none;
+  z-index: 30;
+  will-change: transform;
+  opacity: 0.94;
+}
+.react-grid-item.react-grid-placeholder {
+  background: rgba(99, 102, 241, 0.14) !important;
+  border: 2px dashed rgba(99, 102, 241, 0.55) !important;
+  border-radius: 12px;
+  opacity: 1 !important;
+  transition-duration: 100ms;
+  z-index: 2;
+}
+.react-grid-item > .react-resizable-handle {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  bottom: 2px;
+  right: 2px;
+  cursor: se-resize;
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+.react-grid-item:hover > .react-resizable-handle,
+.react-grid-item.resizing > .react-resizable-handle {
+  opacity: 1;
+}
+.react-grid-item > .react-resizable-handle::after {
+  content: '';
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid rgba(100, 116, 139, 0.65);
+  border-bottom: 2px solid rgba(100, 116, 139, 0.65);
+  border-bottom-right-radius: 2px;
+}
+
+/* React Flow theme adjustments */
+.dark .react-flow__background {
+  background-color: #0b0f17;
+}
+.react-flow__controls button {
+  background-color: white;
+  border-bottom: 1px solid #e2e8f0;
+  color: #334155;
+}
+.dark .react-flow__controls button {
+  background-color: #151b26;
+  border-bottom: 1px solid #263042;
+  color: #cbd5e1;
+}
+.dark .react-flow__controls button:hover {
+  background-color: #1e293b;
+}
+.dark .react-flow__controls {
+  border: 1px solid #263042;
+}
+
+/* Executive Print / PDF Report Styling */
+@media print {
+  @page {
+    size: landscape;
+    margin: 12mm;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html,
+  body,
+  #root {
+    height: auto !important;
+    width: 100% !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+  }
+
+  .no-print,
+  .widget-drag-handle,
+  .react-resizable-handle {
+    display: none !important;
+  }
+
+  .dashboard-print-area {
+    overflow: visible !important;
+    height: auto !important;
+    padding: 0 !important;
+  }
+
+  .react-grid-item {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
